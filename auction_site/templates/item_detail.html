@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}{{ item.name }} - Auction House{% endblock %}
+{% block content %}
+<div class="container">
+  <div style="display: grid; grid-template-columns: 1fr 400px; gap: 2rem; margin-bottom: 2rem;">
+    <!-- Main Content -->
+    <div>
+      <div class="main-content">
+        <div class="mb-3">
+          <span class="item-category">{{ item.category or 'Uncategorized' }}</span>
+          <span class="item-condition" style="margin-left: 1rem;">Condition: {{ item.condition or 'Unknown' }}</span>
+        </div>
+        
+        <h1>{{ item.name }}</h1>
+        
+        {% if item.image %}
+          <img src="{{ url_for('uploaded_file', filename=item.image) }}" alt="{{ item.name }}" 
+               style="width: 100%; max-width: 600px; height: 400px; object-fit: cover; border-radius: var(--border-radius); margin-bottom: 2rem;">
+        {% else %}
+          <div style="width: 100%; max-width: 600px; height: 400px; display: flex; align-items: center; justify-content: center; background: var(--background-color); border-radius: var(--border-radius); margin-bottom: 2rem; color: var(--text-secondary);">
+            📷 No Image Available
+          </div>
+        {% endif %}
+        
+        <div class="mb-4">
+          <h3>Description</h3>
+          <p style="white-space: pre-line; line-height: 1.6;">{{ item.description }}</p>
+        </div>
+        
+        <div class="mb-4">
+          <h3>Auction Details</h3>
+          <div style="background: var(--background-color); padding: 1.5rem; border-radius: var(--border-radius);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+              <div>
+                <strong>Starting Bid:</strong><br>
+                <span style="color: var(--success-color); font-size: 1.25rem; font-weight: 600;">${{ item.base_price }}</span>
+              </div>
+              {% if item.reserve_price %}
+              <div>
+                <strong>Reserve Price:</strong><br>
+                <span style="color: var(--warning-color); font-size: 1.25rem; font-weight: 600;">${{ item.reserve_price }}</span>
+              </div>
+              {% endif %}
+              <div>
+                <strong>Auction Ends:</strong><br>
+                <span>{{ item.auction_end.strftime('%B %d, %Y at %I:%M %p') if item.auction_end else 'TBD' }}</span>
+              </div>
+              <div>
+                <strong>Listed:</strong><br>
+                <span>{{ item.created_at.strftime('%B %d, %Y') if item.created_at else 'Unknown' }}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Sidebar -->
+    <div>
+      <!-- Current Bid Section -->
+      <div class="bid-section">
+        <div class="current-bid">
+          <div style="font-size: 1rem; color: var(--text-secondary); margin-bottom: 0.5rem;">Current Highest Bid</div>
+          <div class="bid-amount">${{ highest_bid }}</div>
+          
+          {% if item.auction_end and item.time_remaining %}
+            {% set time_left = item.time_remaining %}
+            <div class="time-remaining" style="font-size: 1.125rem; margin-top: 1rem;">
+              ⏰ 
+              {% set days = time_left.days %}
+              {% set hours = (time_left.seconds // 3600) %}
+              {% set minutes = ((time_left.seconds % 3600) // 60) %}
+              {% if days > 0 %}
+                {{ days }} day{{ 's' if days != 1 else '' }}, {{ hours }}h {{ minutes }}m left
+              {% elif hours > 0 %}
+                {{ hours }}h {{ minutes }}m left
+              {% elif minutes > 0 %}
+                {{ minutes }}m left
+              {% else %}
+                Less than 1 minute left!
+              {% endif %}
+            </div>
+          {% elif item.auction_end %}
+            <div style="color: var(--danger-color); font-weight: 500; font-size: 1.125rem; margin-top: 1rem;">
+              🔴 Auction Ended
+            </div>
+          {% endif %}
+        </div>
+        
+        {% if item.is_active %}
+          <form method="post" class="bid-form">
+            <div class="bid-input">
+              <input type="number" step="0.01" name="bid_amount" 
+                     placeholder="Enter bid amount" 
+                     min="{{ highest_bid + 0.01 }}" 
+                     required 
+                     style="font-size: 1.125rem; font-weight: 500;">
+              <small style="color: var(--text-secondary);">Minimum: ${{ "%.2f"|format(highest_bid + 0.01) }}</small>
+            </div>
+            <button type="submit" class="btn btn-success btn-lg" style="white-space: nowrap;">
+              🔨 Place Bid
+            </button>
+          </form>
+          
+          {% if not current_user.is_authenticated %}
+            <div class="text-center mt-3">
+              <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg" style="width: 100%;">Login to Bid</a>
+            </div>
+          {% endif %}
+        {% else %}
+          <!-- Auction ended - show winner and payment status -->
+          {% if winner_user %}
+            <div style="background: var(--success-color); color: white; padding: 1rem; border-radius: var(--border-radius); text-align: center; margin-bottom: 1rem;">
+              🏆 <strong>Winner: {{ winner_user.username }}</strong><br>
+              Winning Bid: ${{ highest_bid }}
+            </div>
+            
+            {% if payment and payment.status == 'completed' %}
+              <div style="background: var(--success-color); color: white; padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                ✅ <strong>Payment Completed</strong><br>
+                Amount: ${{ payment.amount }}<br>
+                <small>{{ payment.created_at.strftime('%B %d, %Y at %I:%M %p') }}</small>
+              </div>
+            {% elif current_user.is_authenticated and current_user.id == winner_user.id %}
+              <div style="background: var(--warning-color); color: white; padding: 1rem; border-radius: var(--border-radius); text-align: center; margin-bottom: 1rem;">
+                ⏳ <strong>Payment Required</strong><br>
+                You won this auction! Please pay to complete the purchase.
+              </div>
+              <form method="post" action="{{ url_for('pay', item_id=item.id) }}" style="text-align: center;">
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-bottom: 1rem;">
+                  💳 Pay Now (${{ highest_bid }})
+                </button>
+              </form>
+              <div class="text-center">
+                <a href="{{ url_for('wallet') }}" class="btn btn-secondary" style="width: 100%;">💰 Manage Wallet</a>
+              </div>
+            {% else %}
+              <div style="background: var(--warning-color); color: white; padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+                ⏳ <strong>Payment Pending</strong><br>
+                Waiting for winner to complete payment
+              </div>
+            {% endif %}
+          {% else %}
+            <div style="background: var(--text-secondary); color: white; padding: 1rem; border-radius: var(--border-radius); text-align: center;">
+              😔 <strong>No Bids</strong><br>
+              This auction ended without any bids
+            </div>
+          {% endif %}
+        {% endif %}
+      </div>
+      
+      <!-- Leaderboard -->
+      <div class="leaderboard">
+        <h3 style="margin-bottom: 1.5rem; text-align: center;">🏆 Top Bidders</h3>
+        {% if leaderboard %}
+          <ol>
+            {% for username, amount in leaderboard %}
+              <li>
+                <span style="font-weight: 500;">{{ username }}</span>
+                <span style="font-weight: 600; color: var(--success-color);">${{ amount }}</span>
+              </li>
+            {% endfor %}
+          </ol>
+        {% else %}
+          <div class="text-center" style="padding: 2rem; color: var(--text-secondary);">
+            🎯 No bids yet - be the first!
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile responsive adjustments -->
+<style>
+@media (max-width: 768px) {
+  .container > div:first-child {
+    grid-template-columns: 1fr;
+  }
+  
+  .bid-form {
+    flex-direction: column;
+  }
+}
+</style>
+{% endblock %}

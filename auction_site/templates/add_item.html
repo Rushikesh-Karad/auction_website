@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block title %}List Item - Auction House{% endblock %}
+{% block content %}
+<div class="main-content">
+  <div class="form-container" style="max-width: 600px;">
+    <h2 class="text-center">List Your Item for Auction</h2>
+    <p class="text-center" style="color: var(--text-secondary); margin-bottom: 2rem;">Reach thousands of potential buyers with our professional auction platform</p>
+    
+    <form method="post" enctype="multipart/form-data">
+      <div class="form-group">
+        <label for="name">Item Title *</label>
+        <input type="text" id="name" name="name" required placeholder="e.g., Vintage Rolex Watch, 2019 MacBook Pro">
+        <small style="color: var(--text-secondary);">Be specific and descriptive for better visibility</small>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="category">Category *</label>
+          <select id="category" name="category" required>
+            <option value="">Select Category</option>
+            <option value="Electronics">Electronics</option>
+            <option value="Jewelry">Jewelry & Watches</option>
+            <option value="Art">Art & Collectibles</option>
+            <option value="Fashion">Fashion</option>
+            <option value="Home">Home & Garden</option>
+            <option value="Automotive">Automotive</option>
+            <option value="Sports">Sports & Recreation</option>
+            <option value="Books">Books & Media</option>
+            <option value="Antiques">Antiques</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="condition">Condition *</label>
+          <select id="condition" name="condition" required>
+            <option value="">Select Condition</option>
+            <option value="New">New</option>
+            <option value="Like New">Like New</option>
+            <option value="Very Good">Very Good</option>
+            <option value="Good">Good</option>
+            <option value="Fair">Fair</option>
+            <option value="Poor">Poor</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="description">Description *</label>
+        <textarea id="description" name="description" rows="6" required placeholder="Provide detailed information about your item including condition, history, specifications, and any defects..."></textarea>
+        <small style="color: var(--text-secondary);">Include all relevant details to help bidders make informed decisions</small>
+      </div>
+      
+      <div class="form-row">
+        <div class="form-group">
+          <label for="base_price">Starting Bid ($) *</label>
+          <input type="number" step="0.01" id="base_price" name="base_price" required min="0.01" placeholder="10.00">
+          <small style="color: var(--text-secondary);">Minimum amount to start bidding</small>
+        </div>
+        <div class="form-group">
+          <label for="reserve_price">Reserve Price ($)</label>
+          <input type="number" step="0.01" id="reserve_price" name="reserve_price" min="0.01" placeholder="100.00">
+          <small style="color: var(--text-secondary);">Optional - minimum price you'll accept</small>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="auction_end">Auction End Date & Time *</label>
+        <input type="datetime-local" id="auction_end" name="auction_end" required>
+        <small style="color: var(--text-secondary);">When the auction will automatically close</small>
+      </div>
+      
+      <div class="form-group">
+        <label for="image">Main Image *</label>
+        <input type="file" id="image" name="image" accept="image/*" required>
+        <small style="color: var(--text-secondary);">Upload a high-quality photo. Supported formats: JPG, PNG, GIF, WebP</small>
+      </div>
+      
+      <div class="form-group mt-4">
+        <div style="background: var(--background-color); padding: 1rem; border-radius: var(--border-radius); margin-bottom: 1rem;">
+          <h4 style="margin-bottom: 0.5rem; color: var(--text-primary);">📋 Auction Summary</h4>
+          <p style="margin: 0; color: var(--text-secondary); font-size: 0.875rem;">Review your listing details before publishing. You can edit most information until the first bid is placed.</p>
+        </div>
+        <button type="submit" class="btn btn-success btn-lg" style="width: 100%;">🚀 Publish Auction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+// Set minimum auction end time to 1 hour from now
+document.addEventListener('DOMContentLoaded', function() {
+  const now = new Date();
+  now.setHours(now.getHours() + 1);
+  const minDateTime = now.toISOString().slice(0, 16);
+  document.getElementById('auction_end').min = minDateTime;
+  
+  // Set default to 7 days from now
+  const defaultEnd = new Date();
+  defaultEnd.setDate(defaultEnd.getDate() + 7);
+  document.getElementById('auction_end').value = defaultEnd.toISOString().slice(0, 16);
+});
+</script>
+{% endblock %}

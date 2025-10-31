@@ -1,0 +1,184 @@
+{% extends "base.html" %}
+{% block title %}Contact Us - Auction House{% endblock %}
+{% block content %}
+<div class="main-content">
+  <div style="max-width: 800px; margin: 0 auto;">
+    <div style="text-align: center; margin-bottom: 3rem;">
+      <h1>📧 Contact Our Support Team</h1>
+      <p style="color: var(--text-secondary); font-size: 1.125rem; line-height: 1.6;">
+        Have questions, concerns, or need help with your auction experience? 
+        We're here to help! Send us a message and we'll get back to you as soon as possible.
+      </p>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; margin-bottom: 3rem;">
+      <!-- Contact Information -->
+      <div>
+        <h2 style="margin-bottom: 1.5rem;">🏢 Get in Touch</h2>
+        <div style="background: var(--background-color); padding: 2rem; border-radius: var(--border-radius);">
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+              <span style="margin-right: 0.75rem;">📞</span>
+              <strong>Phone Support</strong>
+            </div>
+            <div style="color: var(--text-secondary); margin-left: 1.75rem;">
+              1-800-AUCTION (1-800-282-8466)<br>
+              <small>Monday - Friday: 9 AM - 6 PM EST</small>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+              <span style="margin-right: 0.75rem;">✉️</span>
+              <strong>Email Support</strong>
+            </div>
+            <div style="color: var(--text-secondary); margin-left: 1.75rem;">
+              support@auctionhouse.com<br>
+              <small>Response within 24 hours</small>
+            </div>
+          </div>
+          
+          <div style="margin-bottom: 1.5rem;">
+            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+              <span style="margin-right: 0.75rem;">🏢</span>
+              <strong>Office Address</strong>
+            </div>
+            <div style="color: var(--text-secondary); margin-left: 1.75rem;">
+              Auction House Headquarters<br>
+              123 Commerce Street<br>
+              Business District, NY 10001
+            </div>
+          </div>
+          
+          <div>
+            <div style="display: flex; align-items: center; margin-bottom: 0.5rem;">
+              <span style="margin-right: 0.75rem;">⏰</span>
+              <strong>Business Hours</strong>
+            </div>
+            <div style="color: var(--text-secondary); margin-left: 1.75rem;">
+              Monday - Friday: 9:00 AM - 6:00 PM EST<br>
+              Saturday: 10:00 AM - 4:00 PM EST<br>
+              Sunday: Closed
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div>
+        <h2 style="margin-bottom: 1.5rem;">💬 Send Us a Message</h2>
+        <form method="post" style="background: var(--background-color); padding: 2rem; border-radius: var(--border-radius);">
+          <div style="margin-bottom: 1.5rem;">
+            <label for="name" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Name *</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              value="{{ prefill.name or '' }}"
+              required
+              style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 1rem;"
+              placeholder="Enter your full name">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label for="email" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Email *</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              value="{{ prefill.email or '' }}"
+              required
+              style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 1rem;"
+              placeholder="Enter your email address">
+          </div>
+
+          <div style="margin-bottom: 1.5rem;">
+            <label for="subject" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Subject *</label>
+            <select 
+              id="subject" 
+              name="subject" 
+              required
+              style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 1rem;">
+              <option value="">Select a subject...</option>
+              <option value="Account Issue">Account Issue</option>
+              <option value="Payment Problem">Payment Problem</option>
+              <option value="Auction Question">Auction Question</option>
+              <option value="Technical Support">Technical Support</option>
+              <option value="Billing Inquiry">Billing Inquiry</option>
+              <option value="Feature Request">Feature Request</option>
+              <option value="Report a Problem">Report a Problem</option>
+              <option value="General Inquiry">General Inquiry</option>
+            </select>
+          </div>
+
+          <div style="margin-bottom: 2rem;">
+            <label for="message" style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Your Message *</label>
+            <textarea 
+              id="message" 
+              name="message" 
+              required
+              rows="6"
+              style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--border-radius); font-size: 1rem; resize: vertical;"
+              placeholder="Please describe your issue or question in detail. Include any relevant auction numbers, error messages, or steps you've already tried."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">
+            📨 Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <div style="background: var(--background-color); padding: 2rem; border-radius: var(--border-radius);">
+      <h2 style="text-align: center; margin-bottom: 2rem;">❓ Frequently Asked Questions</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+        <div>
+          <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">How do I place a bid?</h4>
+          <p style="color: var(--text-secondary); line-height: 1.5;">
+            Simply click on an auction item, enter your bid amount (higher than the current highest bid), 
+            and click "Place Bid". You must be logged in to place bids.
+          </p>
+        </div>
+        
+        <div>
+          <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">When do I pay for won items?</h4>
+          <p style="color: var(--text-secondary); line-height: 1.5;">
+            Payment is due immediately after winning an auction. You'll see a "Pay Now" button 
+            on the auction page and can use your wallet balance to complete the transaction.
+          </p>
+        </div>
+        
+        <div>
+          <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">How do I add funds to my wallet?</h4>
+          <p style="color: var(--text-secondary); line-height: 1.5;">
+            Go to your wallet page from the navigation menu and use the "Top Up" feature. 
+            This allows you to pre-fund your account for faster bidding and payments.
+          </p>
+        </div>
+        
+        <div>
+          <h4 style="color: var(--primary-color); margin-bottom: 0.5rem;">Can I cancel a bid I placed?</h4>
+          <p style="color: var(--text-secondary); line-height: 1.5;">
+            Bids are binding and cannot be cancelled once placed. Please ensure you're comfortable 
+            with your bid amount before submitting. Contact support for exceptional circumstances.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile responsive adjustments -->
+<style>
+@media (max-width: 768px) {
+  .main-content > div:first-child > div:nth-child(2) {
+    grid-template-columns: 1fr;
+  }
+  
+  .main-content > div:first-child > div:last-child > div:last-child {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+{% endblock %}

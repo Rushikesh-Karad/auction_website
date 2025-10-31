@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Login - Auction House{% endblock %}
+{% block content %}
+<div class="main-content">
+  <div class="form-container" style="max-width: 400px;">
+    <h2 class="text-center">Welcome Back</h2>
+    <p class="text-center" style="color: var(--text-secondary); margin-bottom: 2rem;">Sign in to continue bidding and managing your auctions</p>
+    
+    <form method="post">
+      <div class="form-group">
+        <label for="username">Username or Email</label>
+        <input type="text" id="username" name="username" required placeholder="Enter your username">
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" required placeholder="Enter your password">
+      </div>
+      
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Sign In</button>
+      </div>
+    </form>
+    
+    <div class="text-center mt-4">
+      <p>Don't have an account? <a href="{{ url_for('register') }}" style="color: var(--primary-color);">Create one now</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
